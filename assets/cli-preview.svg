@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img" aria-labelledby="title desc">
+  <title id="title">RFSentinel terminal showcase</title>
+  <desc id="desc">Terminal preview with startup banner, detected gateway, and sample still and motion telemetry.</desc>
+  <rect width="860" height="300" rx="14" fill="#090d16"/><rect x="1" y="1" width="858" height="298" rx="13" fill="none" stroke="#263246"/>
+  <path d="M1 43h858" stroke="#263246"/><circle cx="23" cy="22" r="6" fill="#ef4444"/><circle cx="45" cy="22" r="6" fill="#f59e0b"/><circle cx="67" cy="22" r="6" fill="#10b981"/><text x="90" y="27" fill="#94a3b8" font-family="Consolas,monospace" font-size="13">RFSentinel // terminal telemetry</text>
+  <g font-family="Consolas,'Courier New',monospace" font-size="13">
+    <text x="24" y="69" fill="#64748b">=======================================================================</text>
+    <text x="24" y="89" fill="#e2e8f0" font-weight="700">RFSentinel v1.0.0 - Zero-Dependency RF Multipath Sensor</text>
+    <text x="24" y="109" fill="#94a3b8">Target Gateway: <tspan fill="#00f2ff">192.168.100.1</tspan> | Calibrating: 1.0s</text>
+    <text x="24" y="129" fill="#94a3b8">Live Web Radar: <tspan fill="#00f2ff">http://127.0.0.1:8765/</tspan></text>
+    <text x="24" y="149" fill="#64748b">=======================================================================</text>
+    <rect x="20" y="165" width="820" height="43" rx="6" fill="#111827" stroke="#1e293b"/>
+    <text x="34" y="192" fill="#10b981" font-weight="700">[   STILL   ]</text><text x="160" y="192" fill="#64748b">[</text><rect x="172" y="179" width="65" height="16" rx="3" fill="#10b981"/><rect x="237" y="179" width="98" height="16" rx="3" fill="#263246"/><text x="344" y="192" fill="#e2e8f0">Score: 27.1%</text><text x="495" y="192" fill="#94a3b8">RSSI: -54.2 dBm</text><text x="674" y="192" fill="#94a3b8">RTT: 1.38 ms</text>
+    <rect x="20" y="216" width="820" height="43" rx="6" fill="#111827" stroke="#1e293b"/>
+    <text x="34" y="243" fill="#ef4444" font-weight="700">[   MOTION   ]</text><text x="160" y="243" fill="#64748b">[</text><rect x="172" y="230" width="216" height="16" rx="3" fill="#ef4444"/><rect x="388" y="230" width="21" height="16" rx="3" fill="#263246"/><text x="418" y="243" fill="#f87171">Score: 91.7%</text><text x="565" y="243" fill="#94a3b8">RSSI: -62.8 dBm</text><text x="744" y="243" fill="#94a3b8">18.4 ms</text>
+  </g>
+  <text x="24" y="282" fill="#64748b" font-family="Consolas,monospace" font-size="11">Terminal preview • sample telemetry values for illustration</text>
+</svg>

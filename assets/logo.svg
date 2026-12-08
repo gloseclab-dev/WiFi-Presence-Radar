@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="220" viewBox="0 0 800 220" role="img" aria-labelledby="title desc">
+  <title id="title">RFSentinel — Zero-Dependency Passive Wi-Fi Multipath Motion Radar</title>
+  <desc id="desc">Dark SOC banner with cyan radar rings, sweep, and RF waveform.</desc>
+  <defs>
+    <linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00f2ff" stop-opacity=".02"/><stop offset="1" stop-color="#00f2ff" stop-opacity=".32"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="220" rx="18" fill="#090d16"/>
+  <rect x="1" y="1" width="798" height="218" rx="17" fill="none" stroke="#1e293b"/>
+  <g transform="translate(118 110)" fill="none" stroke="#00f2ff">
+    <circle r="78" stroke-opacity=".28"/><circle r="57" stroke-opacity=".42"/><circle r="36" stroke-opacity=".62"/><circle r="15" stroke-opacity=".8"/>
+    <path d="M-78 0H78M0-78V78" stroke-opacity=".2"/>
+    <path d="M0 0L55-55A78 78 0 0 0 0-78Z" fill="url(#sweep)" stroke="none"/>
+    <path d="M0 0L55-55" stroke-width="2.5" filter="url(#glow)"/>
+    <circle cx="31" cy="-23" r="3" fill="#00f2ff" filter="url(#glow)"/>
+  </g>
+  <path d="M242 109h34l10-17 13 36 14-54 15 70 13-42 12 7h31l12-14 11 28 13-43 14 53 12-24h42" fill="none" stroke="#00f2ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9" filter="url(#glow)"/>
+  <text x="242" y="72" fill="#f1f5f9" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" letter-spacing="5">RFSENTINEL</text>
+  <text x="244" y="165" fill="#00f2ff" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2">ZERO-DEPENDENCY PASSIVE WI-FI MULTIPATH MOTION RADAR</text>
+</svg>

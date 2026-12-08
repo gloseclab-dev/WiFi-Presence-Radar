@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfsentinel"
+version = "1.0.0"
+description = "Production-ready, zero-dependency passive indoor motion & presence detection using Wi-Fi RSSI fluctuations and gateway micro-RTT jitter."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "gloseclab-dev" }
+]
+keywords = [
+    "wifi-radar",
+    "presence-detection",
+    "rf-sensing",
+    "multipath",
+    "indoor-sensing",
+    "zero-dependency",
+    "security-soc",
+    "passive-radar"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = []
+
+[project.scripts]
+rfsentinel = "rfsentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rfsentinel*"]
