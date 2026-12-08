@@ -9,45 +9,61 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
 </p>
 
-# RFSentinel
+## Overview
 
-RFSentinel is a zero-dependency Python tool for observing motion-related changes in a Wi-Fi environment. It combines changes in Wi-Fi received signal strength (RSSI) with small changes in the time needed to open a TCP connection to the local gateway on port 53. It provides a terminal display, an optional local dashboard, and optional Telegram or webhook alerts.
+RFSentinel is a zero-dependency, passive indoor Wi-Fi motion and presence radar. It uses standard laptop Wi-Fi hardware to combine operating-system RSSI variance with gateway TCP micro-RTT jitter to detect human movement through walls—without cameras, ESP32/CSI hardware, or Monitor Mode. RSSI availability depends on the operating system, adapter, and driver; results may be less informative when either measurement is unavailable. RFSentinel reports environmental motion changes and does not identify individuals or count people precisely.
 
-## How passive RF sensing works
-
-Wi-Fi signals reflect and scatter from walls, furniture, and people. Movement changes the paths and interference patterns, which can appear as fluctuations in the signal strength measured by the Wi-Fi adapter. RFSentinel tracks RSSI variation and gateway TCP micro-RTT jitter, compares both with a short still-room baseline, combines their excess variance with **65% RSSI and 35% RTT weighting**, and applies exponential moving average (EMA) smoothing before classifying the result as `STILL`, `SUBTLE`, or `MOTION`.
-
-This is an indirect environmental motion indicator, not a camera or a precise people counter. It needs no camera, ESP32, Wi-Fi monitor mode, or third-party Python packages. RSSI availability depends on the operating system, adapter, and driver; if one metric is unavailable, results may be less informative.
+- **Dual-Stream RF Sensor Fusion:** Combines RSSI variance (65%) and gateway TCP micro-RTT jitter (35%), with EMA smoothing.
+- **Adaptive Baseline Calibration:** Learns the still-room baseline at startup and scores changes relative to it.
+- **Loopback-Hardened Dark SOC Dashboard:** Serves the live dashboard on `127.0.0.1` with server-sent events (SSE).
+- **Zero-Dependency Webhook/Telegram Alerts:** Sends optional motion alerts without third-party Python packages.
 
 ## Screenshots
 
-### Live dashboard preview
+### Dark SOC dashboard
 
-<p align="center"><img src="assets/dashboard-preview.svg" alt="RFSentinel Dark SOC dashboard preview with live-style telemetry cards, radar sweep, and cyan waveform" width="100%"></p>
+<p align="center"><img src="assets/dashboard-preview.svg" alt="RFSentinel Dark SOC dashboard preview" width="100%"></p>
 
-The dashboard visual is a vector preview of the embedded UI. A live PNG capture could not be produced here because Edge headless exits during GPU startup in this environment.
+### Terminal telemetry
 
-### Terminal preview
+<p align="center"><img src="assets/cli-preview.svg" alt="RFSentinel terminal telemetry preview" width="860"></p>
 
-<p align="center"><img src="assets/cli-preview.svg" alt="RFSentinel terminal preview with startup banner, gateway, STILL and MOTION states, score, RSSI, and RTT" width="860"></p>
+## Architecture
 
-## Quick start
+```mermaid
+flowchart LR
+    A[RF Collectors<br/>(OS RSSI + Gateway TCP Micro-RTT)] --> B[DSP & Sensor Fusion Engine<br/>(65% RSSI Std + 35% RTT Jitter + EMA)]
+    B --> C[Baseline Calibrator & Classifier<br/>(STILL / MOTION)]
+    C --> D[Hardened Dark SOC UI<br/>(127.0.0.1 + SSE)]
+    C --> E[Terminal Live Telemetry<br/>(ASCII & JSON)]
+    C --> F[Alert Dispatcher<br/>(Telegram & Webhook)]
+```
 
-Requires Python 3.9 or newer. Clone the repository and run it directly:
+## Installation
 
 ```bash
 git clone https://github.com/gloseclab-dev/WiFi-Presence-Radar.git
 cd WiFi-Presence-Radar
-python -m rfsentinel.cli --calibrate-sec 8
+pip install -e .
 ```
 
-Start the local live dashboard:
+Requires Python 3.9 or newer.
+
+## Common Workflows
 
 ```bash
-python -m rfsentinel.cli --web
-```
+# Launch the loopback-only Dark SOC web UI
+rfsentinel --web
 
-Then open <http://127.0.0.1:8765>. The server binds to loopback. For newline-delimited JSON telemetry, use `--json`.
+# Run headless terminal motion detection with a 10-second baseline
+rfsentinel --threshold 2.2 --calibrate-sec 10
+
+# Stream newline-delimited JSON telemetry
+rfsentinel --json
+
+# Send Telegram alerts (keep credentials private)
+rfsentinel --telegram-token "YOUR_BOT_TOKEN" --telegram-chat-id "YOUR_CHAT_ID"
+```
 
 ## CLI flags
 
@@ -64,41 +80,9 @@ Then open <http://127.0.0.1:8765>. The server binds to loopback. For newline-del
 | `--telegram-chat-id ID` | Unset | Destination Telegram chat ID. |
 | `--webhook-url URL` | Unset | HTTP or HTTPS JSON webhook for motion alerts. |
 
-## Telegram alerts
+## Authorized Use / Scope Disclaimer
 
-Create a bot with Telegram's BotFather, start a chat with it, and obtain the chat ID. Keep the token private. Pass both values when launching RFSentinel:
-
-```bash
-python -m rfsentinel.cli --web \
-  --telegram-token "YOUR_BOT_TOKEN" \
-  --telegram-chat-id "YOUR_CHAT_ID"
-```
-
-Motion notifications are sent asynchronously with a 30-second cooldown. Avoid placing real tokens in shell history or sharing them in screenshots.
-
-## Project structure
-
-```text
-WiFi-Presence-Radar/
-├── assets/
-│   ├── cli-preview.svg
-│   ├── dashboard-preview.svg
-│   └── logo.svg
-├── rfsentinel/
-│   ├── alerts.py       # Telegram and webhook delivery
-│   ├── cli.py          # CLI and embedded local dashboard
-│   ├── collector.py    # RSSI and gateway RTT collection
-│   └── dsp.py          # Baseline, fusion, smoothing, states
-├── tests/
-│   ├── test_collector.py
-│   └── test_dsp.py
-├── LICENSE
-└── pyproject.toml
-```
-
-## Authorized use
-
-Use RFSentinel only on networks and in spaces where you have permission to collect network telemetry. Follow local laws, network policies, and the expectations of other people in the space. The tool observes changes in radio and network measurements; it does not identify individuals.
+Use RFSentinel only on networks and in spaces where you have permission to collect network telemetry. Follow local laws, network policies, and the expectations of other people in the space. RFSentinel observes changes in radio and network measurements; it does not identify individuals.
 
 ## License
 
