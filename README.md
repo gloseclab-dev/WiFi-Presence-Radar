@@ -32,11 +32,11 @@ RFSentinel is a zero-dependency, passive indoor Wi-Fi motion and presence radar.
 
 ```mermaid
 flowchart LR
-    A[RF Collectors<br/>(OS RSSI + Gateway TCP Micro-RTT)] --> B[DSP & Sensor Fusion Engine<br/>(65% RSSI Std + 35% RTT Jitter + EMA)]
-    B --> C[Baseline Calibrator & Classifier<br/>(STILL / MOTION)]
-    C --> D[Hardened Dark SOC UI<br/>(127.0.0.1 + SSE)]
-    C --> E[Terminal Live Telemetry<br/>(ASCII & JSON)]
-    C --> F[Alert Dispatcher<br/>(Telegram & Webhook)]
+  A["RF Collectors\n(OS RSSI + Gateway TCP Micro-RTT)"] --> B["DSP & Sensor Fusion Engine\n(65% RSSI Std + 35% RTT Jitter + EMA)"]
+  B --> C["Baseline Calibrator & Classifier\n(STILL / MOTION)"]
+  C --> D["Hardened Dark SOC UI\n(127.0.0.1 + SSE)"]
+  C --> E["Terminal Live Telemetry\n(ASCII & JSON)"]
+  C --> F["Alert Dispatcher\n(Telegram & Webhook)"]
 ```
 
 ## Installation
